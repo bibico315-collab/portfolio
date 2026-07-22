@@ -254,6 +254,10 @@ h2{
         linear-gradient(#969696, #969696) center / 2px 10px no-repeat;
 }
 
+.skill-list{
+    display: contents;
+}
+
 .skill-box{
     font-size: 16px;
     font-family: "Kumbh Sans", sans-serif;
@@ -528,6 +532,10 @@ small{
             linear-gradient(#969696, #969696) center / 10px 2px no-repeat,
             linear-gradient(#969696, #969696) center / 2px 10px no-repeat;
     }
+    
+    .skill-list{
+        display: contents;
+    }
 
     .skill-box{
         font-size: 15px;
@@ -621,5 +629,286 @@ small{
         letter-spacing: 0.05em;
     }
 
+}
+
+/* =========================
+   Smartphone
+========================= */
+
+@media screen and (max-width: 390px){
+    
+    /* 自己紹介 */
+    .profile-container{
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .profile-image{
+        align-self: flex-start;
+        width: 240px;
+        height: 136px;
+    }
+
+    .profile-text{
+        align-self: flex-end;
+        width: 240px;
+    }
+
+    .name{
+        margin-top: 40px;
+        margin-bottom: 24px;
+    }
+
+    .name-main{
+        font-size: 16px;
+        letter-spacing: 0.1em;
+    }
+
+    .name-sub{
+        font-size: 12px;
+        letter-spacing: 0.25em;
+    }
+
+    .profile-detail{
+        margin-bottom: 120px;
+        letter-spacing: 0.06em;
+        line-height: 1.8;
+    }
+
+    .profile-detail p{
+        font-size: 12px;
+        margin-bottom: 24px;
+    }
+    
+    /* これまでとこれから */
+    .future-text{
+        align-self: flex-start;
+        width: 240px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        line-height: 1.8;
+    }
+
+    .future-text p{
+        margin-bottom: 24px;
+    }
+
+    .future-image{
+        width: 160px;
+        height: 240px;
+        margin-top: 40px;
+        margin-bottom: 0;
+        background-color: purple;
+    }
+    
+    /* セクションタイトル */
+    .section-title{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 120px;
+        background-color: blue;
+    }
+
+    h2{
+        letter-spacing: 0.2em;
+        font-size: 36px;
+    }
+
+    .section-title p{
+        font-size: 12px;
+        margin-bottom: 80px;
+        letter-spacing: 0.4em;
+    }
+
+    /* 活動記録 */
+    .activity-container{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .activity-movie-wrap{
+        width: 320px;
+    }
+
+    .activity-movie{
+        background-color: green;
+        height: 136px;
+    }
+
+    .activity-text{
+        width: 240px;
+        align-self: center;
+        font-size: 12px;
+        background-color: pink;
+    }
+
+    .activity-text p{
+        letter-spacing: 0.06em;
+        line-height: 1.8;
+        text-align: justify;
+        text-align-last: left;
+    }
+
+    .activity-header{
+        margin-bottom: 32px;
+    }
+
+    .activity-heading{
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+    
+    /* こころがけ */
+    .attitude-container{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .attitude-contents{
+        width: 240px;
+        align-self: center;
+    }
+
+    .attitude-wrap{
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .attitude-image{
+        width: 100%;
+        height: 136px;
+    }
+
+    .attitude-text p{
+        letter-spacing: 0.06em;
+        line-height: 1.8;
+        font-size: 12px;
+    }
+
+    .attitude-heading{
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+    
+    /* できること */
+    .skill-container{
+        display: flex;
+        flex-direction: column;
+        padding: 0 32px;
+    }
+
+    .skill-category{
+        position: relative;
+        font-size: 16px;
+        letter-spacing: 0.075em;
+        margin-bottom: 32px;
+    }
+
+    /* +マークの擬似要素 */
+    .skill-category::before{
+        content: "";
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        left: 70px;/* 調節 */
+        top: 50%;
+        transform: translateY(-50%);
+        background: 
+            linear-gradient(#969696, #969696) center / 10px 1.5px no-repeat,
+            linear-gradient(#969696, #969696) center / 1.5px 10px no-repeat;
+    }
+    
+    .skill-list{
+        display: flex;
+        align-self: center;
+        gap: 16px;
+    }
+
+    .skill-box{
+        display: flex;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        border: 1px solid #000000;
+        width: 120px;
+        height: 24px;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        background-color: pink;
+    }
+
+    .skill-sub{
+        letter-spacing: 0.06em;
+        font-size: 12px;
+        margin-bottom: 53px;
+    }
+
+    .skill-comment{
+        width: 120px;
+        text-align: end;
+        letter-spacing: 0.06em;
+        font-size: 12px;
+        margin-bottom: 120px;
+    }
+    
+    /* 締めの言葉 */
+    .closing-message{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .swan-movie{
+        width: 200px;
+        height: 104px;
+        margin-bottom: 32px;
+        align-self: center;
+    }
+
+    .closing-text{
+        width: 100%;
+        padding: 0 16px;
+        text-align: center;
+        margin-bottom: 120px;
+        font-size: 12px;
+        line-height: 1.9em;
+        letter-spacing: 0.06em;
+    }
+    
+    /* コンタクト */
+    .contact-container{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .contact-title{
+        border-top: 1px solid black;
+        padding-top: 40px;
+        background-color: blue;
+    }
+
+    .contact-title p{
+        font-size: 12px;
+        letter-spacing: 0.4em;
+    }
+
+    .mailaddress{
+        margin: 64px 0;
+        font-size: 20px;
+        letter-spacing: 0.06em;
+        background-color: purple;
+    }
+
+    /* footer */
+    footer{
+        text-align: center;
+        margin-bottom:  16px;
+    }
+
+    small{
+        font-size: 10px;
+        letter-spacing: 0.06em;
+    }
 
 }
