@@ -1,0 +1,441 @@
+.summary-container{
+    display: contents;
+}
+
+.main-image{
+    grid-column: 3/15;
+    height: 600px;
+    background: pink;
+}
+
+h3{
+    grid-column: 4/14;
+    font-size: 52px;
+    text-align: center;
+    margin-top: 80px;
+    font-family: "Kumbh Sans", sans-serif;
+    font-weight: 400;
+    background-color: blue;
+}
+
+.summary-subtitle{
+    grid-column: 4/14;
+    font-size: 24px;
+    text-align: center;
+    margin: 40px 0;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    background-color: yellow;
+}
+
+.summary-text{
+    grid-column: 4/14;
+    font-size: 16px;
+    text-align: justify;
+    text-align-last: left;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    background-color: purple;
+}
+
+.summary-container button{
+    grid-column: 8/10;
+    height: 40px;
+    border: 1px solid #293340;
+    border-radius: 20px;
+    margin-top: 80px;
+    margin-bottom: 120px;
+    
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    
+    background-color: red;
+}
+
+/* 詳細(共通) */
+.detail{
+    display: contents;
+}
+
+.title-content{
+    grid-column: 3/6;
+    display: inline-flex;
+    flex-direction: column;
+    justify-self: start;
+    background-color: green;
+}
+
+.detail-title{
+    font-family: "Kumbh Sans", sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: 0.18em;
+    text-align: left;
+}
+
+.detail-subtitle{
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    color: #adadad;
+    text-align: center;
+}
+
+.detail-text{
+    grid-column: 6/15;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 120px;
+    
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 2em;
+    
+    background-color: purple;
+}
+
+.detail-list{
+    position: relative;
+    padding-left: 24px;
+}
+
+/* 01:ターゲット(+マーク) */
+
+.detail-list::before{
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    left: 0;/* 調節 */
+    top: 50%;
+    transform: translateY(-50%);
+    background: 
+        linear-gradient(#969696, #969696) center / 10px 1.5px no-repeat,
+        linear-gradient(#969696, #969696) center / 1.5px 10px no-repeat;
+}
+
+/* 03:デザイン */
+.color-chips{
+    display: flex;
+    gap: 16px;
+    margin: 64px 0 24px 0;
+}
+
+/* 04:コーディング */
+.coding-container{
+    display: contents;
+}
+
+.coding-movie{
+    grid-column: 6/10;
+    height: 184px;
+    background-color: red;
+}
+
+.coding-text{
+    grid-column: 10/15;
+    width: 324px;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.coding-text span{
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    
+    background-color: pink;
+}
+
+.coding-text p{
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    text-align: justify;
+    text-align-last: left;
+    margin-bottom: 80px;
+    
+    background-color: yellow;
+}
+
+.coding-text:last-of-type p{
+    margin-bottom: 120px;
+}
+
+/* コーディング(+マーク) */
+.sign{
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+}
+
+.plus{
+    position: absolute;
+    left: 0;
+    top: -70%;
+    display: flex;
+    gap: 8px;
+}
+
+.plus span{
+    width: 10px;
+    height: 10px;
+
+    background:
+        linear-gradient(#969696,#969696) center / 10px 1.5px no-repeat,
+        linear-gradient(#969696,#969696) center / 1.5px 10px no-repeat;
+}
+
+/* 05:ツール */
+.tool-wrap{
+    display: flex;
+    flex-direction: column;
+    grid-column: 6/15;
+    gap: 16px;
+    padding-left: 16px;
+    margin-bottom: 40px;
+}
+
+.tool-wrap:last-of-type{
+    margin-bottom: 120px;
+}
+
+.tool-plus{
+    position: relative;
+    padding-left: 0;
+}
+
+.tool-heading{
+    font-family: "Kumbh Sans", sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: 0.18em;
+    
+    background-color: purple;
+}
+
+
+/* +マーク (05) */
+.tool-plus::before{
+    content: "";
+    position: absolute;
+    
+    width: 10px;
+    height: 10px;
+    left: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background:
+        linear-gradient(#969696,#969696) center / 10px 1.5px no-repeat,
+        linear-gradient(#969696,#969696) center / 1.5px 10px no-repeat;
+}
+
+.tool-wrap p{
+    font-family: "Kumbh Sans", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    
+    background-color: pink;
+}
+
+/* 06:期間 */
+.period-date{
+    grid-column: 6/15;
+    font-family: "Kumbh Sans", sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: 0.18em;
+    
+    background-color: pink;
+}
+
+.period-text-wrap{
+    display: flex;
+    grid-column: 6/15;
+    align-items:center;
+    
+    margin-bottom: 200px;
+}
+
+.period-text{
+    position: relative;
+    
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    
+    background-color: yellow;
+}
+
+.period-text + .period-text{
+    margin-left: 48px;
+}
+
+.period-text + .period-text::before{
+    content: "";
+    position: absolute;
+    left: calc(-24px - 8px);
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 10px;
+    height: 10px;
+    background:
+        linear-gradient(#969696,#969696) center / 10px 1.5px no-repeat,
+        linear-gradient(#969696,#969696) center / 1.5px 10px no-repeat;
+}
+
+/* スクロール */
+.scroll-container{
+    display: contents;
+}
+
+.pc-preview{
+    grid-column: 3/11;
+    height: 400px;
+    width: 600px;
+    justify-self: start;
+    
+    background-color: red;
+}
+
+.phone-scroll{
+    grid-column: 12/15;
+    height: 400px;
+    width: 200px;
+    justify-self: end;
+    
+    background-color: red;
+}
+
+/* ラインアニメーション */
+.scroll-indicator{
+    grid-column: 11/12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.scroll-text{
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: .2em;
+}
+
+.scroll-line{
+    position: relative;
+    
+    width: 1px;
+    height: 180px;
+    
+    background: black;
+}
+
+.scroll-line::before{
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    width: 8px;
+    height: 8px;
+    
+    border-radius: 50%;
+    background: black;
+    
+    animation: scrollMove 2.5s infinite;
+}
+
+@keyframes scrollMove{
+    
+    0%{
+        top: 0;
+        opacity: 0;
+    }
+    
+    20%{
+        opacity: 1;
+    }
+    
+    80%{
+        opacity: 1;
+    }
+    
+    100%{
+        top: 170px;
+        opacity: 0;
+    }
+}
+
+/* その他の制作物 */
+.other-container{
+    display: contents;
+}
+
+.other-title{
+    grid-column: 3/15;
+    text-align: center;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    font-size: 24px;
+    letter-spacing: .2em;
+    margin-top: 200px;
+    margin-bottom: 80px;
+    
+    border-top: 1px solid #969696;
+    padding-top: 80px;
+}
+
+.other-contents{
+    grid-column: 3/15;
+}
+
+.other-item{
+    height: 210px;
+    width: 410px;
+    justify-self: center;
+    
+    background-color: blue;
+}
+
+.item-01{
+    grid-column: 3/9;
+    grid-row: 19;
+}
+
+.item-02{
+    grid-column: 9/15;
+    grid-row: 19;
+    
+}
+
+.item-03{
+    grid-column: 3/9;
+    grid-row: 20;
+}
+
+.item-04{
+    grid-column: 9/15;
+    grid-row: 20;
+}
+
+.item-01,.item-02{
+    margin-bottom: 40px;
+}
+
+.item-03,.item-04{
+    margin-bottom: 120px;
+}

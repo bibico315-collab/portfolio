@@ -10,6 +10,121 @@
    PC
 ========================= */
 
+/* ヘッダー */
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 100;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+}
+
+header *{
+    pointer-events: auto;
+}
+
+/* 左側:サイト名 */
+.header-left{
+    position: absolute;
+    top: 40px;
+    left: 24px;
+}
+
+.site-title{
+    writing-mode: vertical-rl;
+    text-decoration: none;
+    color: #293340;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    gap: 24px;
+}
+
+.star-icon{
+    width: 32px;
+}
+
+/* 右下:上へ戻る */
+.header-bottom-right{
+    position: absolute;
+    bottom: 40px;
+    right: 24px;
+    z-index: 100;
+    
+    margin-top: 60px;
+}
+
+.to-top-btn{
+    writing-mode: vertical-rl;
+    text-decoration: none;
+    color: #293340;
+    border: 1px solid #293340;
+    border-radius: 50px;
+    padding: 24px 8px;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    background-color: #fff;
+    transition: all 0.3s ease; 
+}
+
+.header-text{
+    color: #293340;
+    font-size: 16px;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+}
+
+
+/* 上向き矢印 */
+.to-top-btn::before{
+    content: "";
+    display: block;
+    position: absolute;
+    
+    /* 枠の上に配置 */
+    top: -50px;
+    left: 50%;
+    transform: translateX(50%);
+    
+    /* 矢印線 */
+    width: 1px;/* 太さ */
+    height: 40px;/* 長さ */
+    background-color: currentColor;
+}
+
+.to-top-btn::after{
+    content: "";
+    display: block;
+    position: absolute;
+    top: -55px;/* 軸の先端 */
+    left: 50%;
+    transform: translateX(-50%);
+    
+    /* 三角形 */
+    border-top: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 10px solid currentColor;/* 下向き三角 */
+}
+
+/* ホバー時の設定 */
+.to-top-btn:hover::before,
+.to-top-btn:hover::after{
+    transform: translateX(-50%) translateY(-8px);
+    transition: transform 0.4s ease;
+}
+
 .main-container{
     width: 1280px;
     margin: 0 auto;
@@ -21,10 +136,10 @@
 .page-title{
     grid-column: 1/-1;
     text-align: center;
-    background-color: blue;
+    margin-top: 120px;
 }
 
-h1{
+h2{
     letter-spacing: 0.2em;
     font-family: "Kumbh Sans", sans-serif;
     font-weight: 400;
@@ -39,6 +154,64 @@ h1{
     margin-bottom: 200px;
 }
 
+/* コンタクト */
+.contact-container{
+    display: contents;
+}
+
+.contact-title{
+    border-top: 1px solid #969696;
+    padding-top: 80px;
+    grid-column: 3/15;
+}
+
+.contact-title p{
+    font-size: 24px;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    color: #293340;
+}
+
+.mailaddress{
+    margin-top: 80px;
+    margin-bottom: 120px;
+    font-size: 56px;
+    grid-column: 4/14;
+    font-family: "Kumbh Sans", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.035em;
+}
+
+.mailaddress a{
+    color: #293340;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.mailaddress a:hover{
+    color: #adadad;
+}
+
+/* footer */
+footer{
+    grid-column: 4/14;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+small{
+    display: inline-block;
+    font-size: 12px;
+    margin-bottom:  16px;
+    font-family: "Kumbh Sans", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: #adadad;   
+}
+
+
 /* =========================
    Tablet
 ========================= */
@@ -50,17 +223,13 @@ h1{
         max-width: 768px;
         grid-template-columns: repeat(4, 1fr);
         column-gap: 24px;
-        background: lime;
     }
     
     .page-title{
         grid-column: 1/5;
         text-align: center;
+        margin-top: 120px;
 }
-    
-    h1{
-        font-size: 56px;
-    }
     
     .page-title p{
         font-size: 18px;
@@ -73,15 +242,7 @@ h1{
 ========================= */
 
 @media screen and (max-width: 390px){
-    
-    /*
-    .main-container{
-        width: calc(100%-70px);
-        max-width: 320px;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        column-gap: 0;
-    }*/
+
     
     .main-container{
         max-width: 320px;
@@ -92,11 +253,9 @@ h1{
     .page-title{
         grid-column: 1/2;
         text-align: center;
+        margin-top: 80px;
 }
-    
-    h1{
-        font-size: 36px;
-    }
+
     
     .page-title p{
         font-size: 12px;
