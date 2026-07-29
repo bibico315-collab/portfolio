@@ -1,0 +1,124 @@
+    /* その他の制作物 
+    .other-container{
+        display: contents;
+    }
+
+    .other-title{
+        grid-column: 1/5;
+        text-align: center;
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 400;
+        font-size: 24px;
+        color: #293340;
+        letter-spacing: .2em;
+        margin-top: 200px;
+        margin-bottom: 80px;
+
+        border-top: 1px solid #969696;
+        padding-top: 80px;
+    }
+
+    .other-item{
+        height: 210px;
+        width: 100%;
+        max-width: 384px;
+        justify-self: center;
+    }
+
+    .item-01,
+    .item-02,
+    .item-03,
+    .item-04{
+        display: none;
+}
+    
+    /* カルーセル 
+    .other-swiper{
+        display: block;
+        position: relative;
+        grid-column: 1/5;
+        width: 100%;
+        max-width: 384px;
+        margin: 0 auto;
+        padding-bottom: 60px;
+        overflow: visible;
+    }
+    
+    .swiper-slide{
+        display:flex;
+        justify-content:center;
+    }
+    
+   .other-swiper .swiper-pagination {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        display: flex;
+        align-items: center;
+        font-family: "Kumbh Sans", sans-serif;
+        font-size: 20px;
+        color: #293340;
+    }*/
+    
+    .other-container{
+        display: flex;
+        flex-direction: column;
+        grid-column: 1 / 5;
+        width: 100%;
+        margin-bottom: 120px;
+    }
+    
+    /*.swiper-wrapper{
+        height:210px;
+    }*/
+    
+    /*頑張ったけどわかんなかった２*/
+    /*
+    .other-title{
+        text-align: center;
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 400;
+        font-size: 24px;
+        color: #293340;
+        letter-spacing: .2em;
+        margin-top: 200px;
+        margin-bottom: 80px;
+
+        border-top: 1px solid #969696;
+        padding-top: 80px;
+    }
+    
+    .other-swiper{
+        position: relative;
+        width: 100%;
+        max-width: 384px;
+        height: 250px;
+        padding-bottom: 40px;
+        align-self:center;
+        
+        outline: 2px solid red;
+    }
+    
+    .swiper-slide{
+        display:flex;
+        justify-content:center;
+        height: 210px;
+    }
+    
+    .other-item{
+        width:100%;
+        height:210px;
+        max-width: 384px;
+    }
+    
+    .swiper-pagination{
+        display: block;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        
+        outline: 2px solid pink;
+        background-color: yellow;
+    }*/
