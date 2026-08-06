@@ -1,39 +1,71 @@
 /* =========================
    PC
 ========================= */
-
-/* 自己紹介 */
-.profile-container{
-    display: contents;
+.profile-container,
+.future-container,
+.activity-container,
+.attitude-container,
+.skill-container,
+.closing-message{
+    height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+    
+    position: relative;
 }
 
+.profile-container .content-box{
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: 16px;
+    
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    width: 100%;
+}
+
+
+/* 自己紹介 */
 .profile-image{
-    background-color: green;
-    height: 270px;
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 470/ 270;
+    object-fit: cover;
+    max-width: 470px;
     grid-column: 3/9;
 }
 
 .profile-text{
     grid-column: 11/15;
+    color: #293340;
 }
 
 .name{
-    background-color: pink;
+    font-family: "Noto Sans JP", sans-serif;
     margin-top: 40px;
-    margin-bottom:  24px;
+    margin-bottom:  48px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .name-main{
     font-size: 24px;
+    font-weight: 400;
+    letter-spacing: .1em;
 }
 
 .name-sub{
     font-size: 14px;
+    font-weight: 400;
+    letter-spacing: .2em;
 }
 
 .profile-detail{
-    background-color: red;
-    margin-bottom: 200px;
     letter-spacing: 0.08em;
     line-height: 1.9;
     text-align: justify;
@@ -52,9 +84,17 @@
 }
 
 /* これまでとこれから */
-.future-container{
-    display: contents;
-    margin-bottom: 200px;
+.future-container .content-box{
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: 16px;
+    
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    width: 100%;
 }
 
 .future-text{
@@ -65,7 +105,7 @@
     text-align-last: left;
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
-    background-color: yellow;
+    color: #293340;
 }
 
 .future-text p:last-child {
@@ -73,14 +113,17 @@
 }
 
 .future-text p{
-     margin-bottom: 32px;
+    margin-bottom: 32px;
 }
 
 .future-image{
     grid-column: 12/15;
-    height: 340px;
+    width: 100%;
+    max-width: 227px;
+    height: auto;
+    aspect-ratio: 1 / 1.5;
+    object-fit: cover;
     margin-bottom:  24px;
-    background-color: purple;
 }
 
 .future-image,
@@ -88,21 +131,14 @@
     align-self: end;
 }
 
+/* 活動記録 */
 /* セクションタイトル */
 .section-title{
     grid-column: 3/-1;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 200px;
-    background-color: blue;
-}
-
-h2{
-    letter-spacing: 0.2em;
-    font-family: "Kumbh Sans", sans-serif;
-    font-weight: 400;
-    font-size: 72px;
+    color: #293340;
 }
 
 .section-title p{
@@ -113,9 +149,17 @@ h2{
     letter-spacing: 0.4em;
 }
 
-/* 活動記録 */
-.activity-container{
-    display: contents;
+.activity-container .content-box{
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: 16px;
+    
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    width: 100%;
 }
 
 .activity-movie-wrap{
@@ -123,7 +167,7 @@ h2{
 }
 
 .activity-movie{
-    background-color: green;
+    width: 100%;
     height: 200px;
 }
 
@@ -132,6 +176,7 @@ h2{
     margin-top: 8px;
     text-align: right;
     font-size: 14px;
+    color: #293340;
 }
 
 .movie-icon::before{
@@ -145,7 +190,6 @@ h2{
 .activity-text{
     grid-column: 10/15;
     font-size: 16px;
-    background-color: pink;
 }
 
 .activity-text p{
@@ -155,6 +199,7 @@ h2{
     text-align-last: left;
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
+    color: #293340;
 }
 
 .activity-movie-wrap,
@@ -168,21 +213,31 @@ h2{
 }
 
 .date{
-    font-family: "Kumbh Sans", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 400;
     color: #969696;
 }
 
 .activity-heading{
     font-size: 24px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
+    color: #293340;
 }
 
 /* こころがけ */
-.attitude-container{
-    display: contents;
+.attitude-container .content-box{
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: 16px;
+    
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    width: 100%;
 }
 
 .attitude-contents{
@@ -199,19 +254,53 @@ h2{
 }
 
 .attitude-image{
+    width: 100%;
     height: 200px;
-    background-color: purple;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #ffff;
+}
+
+/* イヤフォン */
+.hover-image01{
+    background-image: url('../images/about-attitude01-1.png');
+}
+
+/* イヤフォン(ホバー時) */
+.attitude-wrap:hover .hover-image01{
+    background-image: url('../images/about-attitude01-2.png');
+}
+
+/* 駒 */
+.hover-image02{
+    background-image: url('../images/about-attitude02-1.png');
+}
+
+/* 駒(ホバー時) */
+.attitude-wrap:hover .hover-image02{
+    background-image: url('../images/about-attitude02-2.png');
+}
+
+/* ガラケー */
+.hover-image03{
+    background-image: url('../images/about-attitude03-1.png');
+}
+
+/* ガラケー(ホバー時) */
+.attitude-wrap:hover .hover-image03{
+    background-image: url('../images/about-attitude03-2.png');
 }
 
 .attitude-text p{
     text-align: justify;
     text-align-last: left;
-    letter-spacing: 0.25em;
+    letter-spacing: 0.1em;
     line-height: 1.9;
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
     font-size: 16px;
-    background-color: red;
+    color: #293340;
 }
 
 .attitude-heading{
@@ -221,37 +310,46 @@ h2{
     letter-spacing: 0.2em;
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
-    background-color: yellow;
     text-align: center;
     line-height: 1.9;
+    color: #293340;
 }
 
 /* できること */
-.skill-container{
-    display: contents;
+.skill-container .content-box{
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: 16px;
+    
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    width: 100%;
 }
 
 .skill-category{
     position: relative;
     grid-column: 4/6;
     font-size: 24px;
-    font-family: "Kumbh Sans", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 400;
     letter-spacing: 0.13em;
+    color: #293340;
 }
 
-/* +マークの擬似要素 */
+/* +マーク */
 .skill-category::before{
-    content: "";
+    content: "+";
+    font-size: 20px;
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    color: #969696;
+    
     position: absolute;
-    width: 10px;
-    height: 10px;
-    left: -14px;/* 調節 */
-    top: 40%;
-    transform: translateY(-50%);
-    background: 
-        linear-gradient(#969696, #969696) center / 10px 2px no-repeat,
-        linear-gradient(#969696, #969696) center / 2px 10px no-repeat;
+    top: 0;
+    left: -16px;
 }
 
 .skill-list{
@@ -260,120 +358,144 @@ h2{
 
 .skill-box{
     font-size: 16px;
-    font-family: "Kumbh Sans", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 400;
     letter-spacing: 0.03em;
     text-align: center;
     border: 1px solid #000000;
     padding: 8px;
-    background-color: pink;
+    height: 32px;
+    width: 147px;
 }
 
 .skill-name01{
     grid-column: 6/8;
+    color: #293340;
 }
 
 .skill-name02{
     grid-column: 8/10;
+    color: #293340;
 }
 
 .skill-name03{
+    grid-column: 6/8;
+    color: #293340;
+}
+
+.skill-name04{
+    grid-column: 8/10;
+    color: #293340;
+}
+
+.skill-name05{
     grid-column: 10/12;
+    border: 1px dashed #969696;
+    color: #969696;
 }
 
 .skill-sub{
-    font-family: "Kumbh Sans", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 400;
     letter-spacing: 0.08em;
-    grid-column: 6/10;
+    grid-column: 6/11;
     font-size: 14px;
+    margin-top: 8px;
     margin-bottom: 64px;
+    color: #293340;
 }
 
 .skill-comment{
-    font-family: "Kumbh Sans", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 400;
     letter-spacing: 0.08em;
     font-size: 14px;
+    
     grid-column: 11/12;
-    margin-bottom: 200px;
+    justify-self: end;
+    margin-top: 8px;
+    color: #969696;
 }
 
 /* 締めの言葉 */
-.closing-message{
-    display: contents;
+.closing-message {
+    height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+    position: relative; /* 子要素の absolute の基準にする */
 }
 
-.swan-movie{
-    grid-column: 7/11;
+.closing-message .content-box{
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 160px;
-    margin-bottom: 24px;
-    background-color: yellow;
+    height: 100vh;
+    transform: none;
+    
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: 16px;
+    
+    box-sizing: border-box;
 }
 
-.closing-text{
-    text-align: center;
+.closing-message .swan-movie{
+    grid-column: 7/11;
+    grid-row: 1;
+    width: 100%;
+    margin-bottom: 24px;
+    margin-top: auto;
+}
+
+.closing-message .closing-text{
     grid-column: 5/13;
-    margin-bottom: 200px;
+    grid-row: 2;
+    
     font-size: 16px;
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
     line-height: 2em;
     letter-spacing: 0.2em;
-    background-color: green;
-}
-
-/* コンタクト */
-.contact-container{
-    display: contents;
-}
-
-.contact-title{
-    border-top: 1px solid black;
-    padding-top: 80px;
-    grid-column: 3/15;
-    background-color: blue;
-}
-
-.contact-title p{
-    font-size: 24px;
-    font-family: "Noto Sans JP", sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.4em;
-}
-
-.mailaddress{
-    margin: 80px 0;
-    font-size: 56px;
-    grid-column: 4/14;
-    font-family: "Kumbh Sans", sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.035em;
-    background-color: purple;
-}
-
-/* footer */
-footer{
+    color: #293340;
     text-align: center;
-    margin-bottom:  16px;
-}
-
-small{
-    font-size: 14px;
-    font-family: "Kumbh Sans", sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.05em;
 }
 
 /* =========================
    Tablet
 ========================= */
-@media screen and (max-width: 900px){
-
+@media screen and (max-width: 1024px){
+    .profile-container,
+    .future-container,
+    .activity-container,
+    .attitude-container,
+    .skill-container,
+    .closing-message {
+        height: auto;      /* 高さを固定せず、中身に合わせて伸びるようにする！ */
+        min-height: 100vh; /* 最低でも画面いっぱいの高さは確保する */
+        overflow: visible; /* 食い込みを防ぐ */
+    }
+    
     /* 自己紹介 */
+    .profile-container .content-box{
+        display: grid;
+        width: calc(100% - 64px);
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 24px;
+        margin: 0 auto;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
+    }
+    
     .profile-image{
-        height: 200px;
+        aspect-ratio: 340 / 200;
+        width: 100%;
+        max-width: 340px;
         grid-column: 1/3;
     }
 
@@ -399,7 +521,6 @@ small{
     }
 
     .profile-detail{
-        margin-bottom: 200px;
         letter-spacing: 0.05em;
     }
 
@@ -408,8 +529,18 @@ small{
     }
 
     /* これまでとこれから */
-    .future-container{
-        margin-bottom: 200px;
+    .future-container .content-box{
+        display: grid;
+        width: calc(100% - 64px);
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 24px;
+        margin: 0 auto;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
     }
 
     .future-text{
@@ -430,15 +561,13 @@ small{
     .section-title{
         grid-column: 1/5;
         gap: 8px;
-        margin-top: 200px;
         text-align: center;
     }
 
     h2{
         letter-spacing: 0.2em;
-        font-family: "Kumbh Sans", sans-serif;
-        font-weight: 400;
-        font-size: 56px;
+        font-weight: 500;
+        font-size: 40px;
     }
 
     .section-title p{
@@ -447,18 +576,39 @@ small{
         letter-spacing: 0.4em;
     }
 
-    /* 活動記録 */
+    /* 活動記録 */ 
+    .activity-container .content-box{
+        display: grid;
+        width: calc(100% - 64px);
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 24px;
+        margin: 0 auto;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
+    }    
 
     .activity-movie-wrap{
         grid-column: 1/5;
-        width: 390px;
         justify-self: center;
+        display: grid;
     }
 
     .activity-movie{
-    background-color: green;
-    width: 100%;
-    height: 200px;
+    width: 420px;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    }
+    
+    @media screen and (min-width: 821px) and (max-width: 1024px) {
+        .activity-movie{
+            width: 520px;
+            max-width: 100%;
+        }
     }
     
     .movie-icon{
@@ -476,13 +626,26 @@ small{
 
     .activity-heading{
         font-size: 22px;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.025em;
     }
 
-    /* こころがけ */
+    /* こころがけ */ 
     .attitude-container{
-        display: contents;
+        padding: 80px 0;
     }
+    
+    .attitude-container .content-box{
+        display: grid;
+        width: calc(100% - 64px);
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 24px;
+        margin: 0 auto;
+    
+        position: relative; /* absolute を解除して通常の縦並びにする */
+        top: auto;
+        transform: none;
+        overflow-y: visible;
+    }    
 
     .attitude-contents{
         display: flex;
@@ -493,6 +656,40 @@ small{
 
     .attitude-wrap{
         gap: 40px;
+    }
+    
+    .attitude-image{
+        cursor: pointer;
+    }
+    
+    /* イヤフォン */
+    .hover-image01{
+        background-image: url('../images/about-attitude01-1.png');
+    }
+
+    /* イヤフォン(ホバー時) */
+    .hover-image01.is-active{
+        background-image: url('../images/about-attitude01-2.png');
+    }
+
+    /* 駒 */
+    .hover-image02{
+        background-image: url('../images/about-attitude02-1.png');
+    }
+
+    /* 駒(ホバー時) */
+    .hover-image02.is-active{
+        background-image: url('../images/about-attitude02-2.png');
+    }
+
+    /* ガラケー */
+    .hover-image03{
+        background-image: url('../images/about-attitude03-1.png');
+    }
+
+    /* ガラケー(ホバー時) */
+    .hover-image03.is-active{
+        background-image: url('../images/about-attitude03-2.png');
     }
 
     .attitude-text p{
@@ -507,30 +704,42 @@ small{
         line-height: 1.9;
     }
 
-    /* できること */
+    /* できること */ 
+    .skill-container .content-box{
+        display: grid;
+        width: calc(100% - 64px);
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 24px;
+        margin: 0 auto;
+        
+        justify-content: center;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
+    }    
 
     .skill-category{
         display: flex;
-        flex-direction: column;
-        text-align: center;
+        justify-content: center;
         grid-column: 2/4;
         font-size: 22px;
         letter-spacing: 0.13em;
         margin-bottom: 40px;
     }
-
-    /* +マークの擬似要素 */
+    
     .skill-category::before{
-        content: "";
-        position: absolute;
-        width: 10px;
-        height: 10px;
-        left: 100px;/* 調節 */
-        top: 50%;
-        transform: translateY(-50%);
-        background: 
-            linear-gradient(#969696, #969696) center / 10px 2px no-repeat,
-            linear-gradient(#969696, #969696) center / 2px 10px no-repeat;
+        content: "+";
+        font-size: 20px;
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        color: #969696;
+
+        position: relative;
+        top: 0;
+        left: 0;
     }
     
     .skill-list{
@@ -543,8 +752,9 @@ small{
         text-align: center;
         border: 1px solid #000000;
         padding: 8px;
+        width: 100%;
     }
-
+    
     .skill-name01{
         grid-column: 2/3;
     }
@@ -555,7 +765,15 @@ small{
 
     .skill-name03{
         grid-column: 2/3;
-        margin-top: 24px;
+    }
+
+    .skill-name04{
+        grid-column: 3/4;
+    }
+
+    .skill-wrap-js {
+        grid-column: 2/3; /* 2列目 */
+        margin-top:  16px;  
     }
 
     .skill-sub{
@@ -569,64 +787,36 @@ small{
     .skill-comment{
         letter-spacing: 0.08em;
         font-size: 12px;
-        grid-column: 2/3;
         justify-self: end;
-        margin-bottom: 200px;
     }
     
     /* 締めの言葉 */
-
-    .swan-movie{
+    .closing-message .content-box{
+        display: grid;
+        width: calc(100% - 64px);
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 24px;
+        margin: 0 auto;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
+    }     
+    
+    .closing-message .swan-movie{
         grid-column: 2/4;
         width: 280px;
-        height: 144px;
         justify-self: center;
         margin-bottom: 24px;
     }
 
-    .closing-text{
+    .closing-message .closing-text{
         grid-column: 2/4;
-        margin-bottom: 200px;
         font-size: 15px;
         line-height: 2em;
         letter-spacing: 0.03em;
-    }
-    
-    /* コンタクト */
-    .contact-container{
-        display: contents;
-    }
-
-    .contact-title{
-        border-top: 1px solid black;
-        padding-top: 80px;
-        text-align: center;
-        grid-column: 1/5;
-        background-color: blue;
-    }
-
-    .contact-title p{
-        font-size: 18px;
-        letter-spacing: 0.4em;
-    }
-
-    .mailaddress{
-        margin: 80px 0;
-        font-size: 42px;
-        grid-column: 1/5;
-        text-align: center;
-        letter-spacing: 0.035em;
-    }
-
-    /* footer */
-    footer{
-        text-align: center;
-        margin-bottom:  16px;
-    }
-
-    small{
-        font-size: 12px;
-        letter-spacing: 0.05em;
     }
 
 }
@@ -635,12 +825,23 @@ small{
    Smartphone
 ========================= */
 
-@media screen and (max-width: 390px){
+@media screen and (max-width: 540px){
     
     /* 自己紹介 */
     .profile-container{
-        display: flex;
-        flex-direction: column;
+        position: relative;
+    }
+    
+    .profile-container .content-box{
+        display: block;
+        width: calc(100% - 24px);
+        margin: 0 auto;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
     }
     
     .profile-image{
@@ -651,7 +852,7 @@ small{
 
     .profile-text{
         align-self: flex-end;
-        width: 240px;
+        width: 260px;
     }
 
     .name{
@@ -660,45 +861,70 @@ small{
     }
 
     .name-main{
-        font-size: 16px;
+        font-size: 20px;
         letter-spacing: 0.1em;
     }
 
     .name-sub{
-        font-size: 12px;
+        font-size: 14px;
         letter-spacing: 0.25em;
     }
 
     .profile-detail{
-        margin-bottom: 120px;
         letter-spacing: 0.06em;
         line-height: 1.8;
     }
 
     .profile-detail p{
-        font-size: 12px;
+        font-size: 14px;
         margin-bottom: 24px;
     }
     
     /* これまでとこれから */
+    .future-container{
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .future-container .content-box{
+        display: block;
+        width: calc(100% - 24px);
+        margin: 0 auto;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
+    }
+    
     .future-text{
+        position: relative;
         align-self: flex-start;
-        width: 240px;
-        font-size: 12px;
+        width: 260px;
+        font-size: 14px;
         letter-spacing: 0.06em;
         line-height: 1.8;
+        z-index: 2;
     }
 
     .future-text p{
         margin-bottom: 24px;
     }
 
+    /*
     .future-image{
         width: 160px;
         height: 240px;
-        margin-top: 40px;
+        position: absolute;
+        bottom: -120px;
+        right: 0;
         margin-bottom: 0;
-        background-color: purple;
+        z-index: 1;
+    }*/
+    
+    .future-image{
+        display: none;
     }
     
     /* セクションタイトル */
@@ -706,13 +932,11 @@ small{
         display: flex;
         flex-direction: column;
         gap: 8px;
-        margin-top: 120px;
-        background-color: blue;
     }
 
     h2{
         letter-spacing: 0.2em;
-        font-size: 36px;
+        font-size: 24px;
     }
 
     .section-title p{
@@ -723,24 +947,36 @@ small{
 
     /* 活動記録 */
     .activity-container{
-        display: flex;
-        flex-direction: column;
+        position: relative;
+    }
+    
+    .profile-container .content-box{
+        display: block;
+        width: calc(100% - 24px);
+        margin: 0 auto;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
     }
 
     .activity-movie-wrap{
-        width: 320px;
+        width: 100%;
+        margin: 0 auto;
     }
 
     .activity-movie{
-        background-color: green;
-        height: 136px;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
     }
 
     .activity-text{
         width: 240px;
         align-self: center;
-        font-size: 12px;
-        background-color: pink;
+        font-size: 14px;
     }
 
     .activity-text p{
@@ -751,19 +987,33 @@ small{
     }
 
     .activity-header{
+        display: flex;
+        flex-direction: column;
         margin-bottom: 32px;
     }
 
     .activity-heading{
-        font-size: 16px;
+        font-size: 20px;
         letter-spacing: 0;
     }
     
-    /* こころがけ */
+    /* こころがけ */   
     .attitude-container{
+        padding: 80px 0;
+    }
+    
+    .attitude-container .content-box{
         display: flex;
         flex-direction: column;
-    }
+        width: calc(100% - 24px);
+        margin: 0 auto;
+    
+        position: relative;
+        top: auto;
+        transform: none;
+        overflow-y: visible;
+    } 
+    
 
     .attitude-contents{
         width: 240px;
@@ -779,56 +1029,64 @@ small{
     .attitude-image{
         width: 100%;
         height: 136px;
+        
     }
 
     .attitude-text p{
         letter-spacing: 0.06em;
         line-height: 1.8;
-        font-size: 12px;
+        font-size: 14px;
     }
 
     .attitude-heading{
-        font-size: 16px;
+        font-size: 20px;
         margin-bottom: 8px;
     }
     
     /* できること */
-    .skill-container{
-        display: flex;
-        flex-direction: column;
-        padding: 0 32px;
+    .skill-container .content-box{
+        display: block;
+        width: calc(100% - 24px);
+        margin: 0 auto;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
     }
 
     .skill-category{
         position: relative;
-        font-size: 16px;
+        font-size: 20px;
         letter-spacing: 0.075em;
         margin-bottom: 32px;
+        
     }
-
-    /* +マークの擬似要素 */
+    
     .skill-category::before{
-        content: "";
-        position: absolute;
-        width: 10px;
-        height: 10px;
-        left: 70px;/* 調節 */
-        top: 50%;
-        transform: translateY(-50%);
-        background: 
-            linear-gradient(#969696, #969696) center / 10px 1.5px no-repeat,
-            linear-gradient(#969696, #969696) center / 1.5px 10px no-repeat;
+        content: "+";
+        font-size: 18px;
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        color: #969696;
+
+        position: relative;
+        top: 0;
+        left: 0;
     }
     
     .skill-list{
-        display: flex;
-        align-self: center;
+        display: grid;
+        grid-template-columns: 120px 120px;
         gap: 16px;
+        width: 256px;
+        margin: 0 auto;
     }
 
     .skill-box{
         display: flex;
-        font-size: 12px;
+        font-size: 14px;
         letter-spacing: 0.06em;
         border: 1px solid #000000;
         width: 120px;
@@ -836,7 +1094,38 @@ small{
         padding: 0;
         align-items: center;
         justify-content: center;
-        background-color: pink;
+    }
+    
+    .skill-name01 {
+        grid-column: 1; /* 1列目の左 */
+        grid-row: 1;    /* 1段目 */
+    }
+
+    .skill-name02 {
+        grid-column: 2; /* 2列目の右 */
+        grid-row: 1;    /* 1段目 */
+    }
+
+    .skill-name03 {
+        grid-column: 1; /* 1列目の左 */
+        grid-row: 1;
+    }
+    
+    .skill-name04 {
+        grid-column: 2; /* 1列目の左 */
+        grid-row: 1;    /* 1段目 */
+    }
+
+    .skill-name05 {
+        grid-column: 1; /* 1列目の左 */
+        grid-row: 2;
+        margin-top: 0;
+        border: 1px dashed #969696;
+    }
+    
+    .skill-wrap-js {
+        grid-column: 1; /* 2列目 */
+        margin-top:  0;  
     }
 
     .skill-sub{
@@ -846,69 +1135,45 @@ small{
     }
 
     .skill-comment{
-        width: 120px;
-        text-align: end;
+        width: 100%;
+        align-items: center;
         letter-spacing: 0.06em;
         font-size: 12px;
-        margin-bottom: 120px;
+        margin-top: 4px;
+        text-align: end;
     }
     
     /* 締めの言葉 */
-    .closing-message{
+    .closing-message .content-box{
         display: flex;
-        flex-direction: column;
+        flex-direction: column; /* 縦方向並びにする */
+        align-items: center;      /* 左右の中央揃え */
+        justify-content: center;
+        width: calc(100% - 24px);
+        margin: 0 auto;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
     }
 
-    .swan-movie{
+    .closing-message .swan-movie{
         width: 200px;
-        height: 104px;
-        margin-bottom: 32px;
-        align-self: center;
+        height: auto;
+        margin-top: 0;
+        margin-bottom: 0;
     }
 
-    .closing-text{
+    .closing-message .closing-text{
         width: 100%;
         padding: 0 16px;
         text-align: center;
-        margin-bottom: 120px;
-        font-size: 12px;
-        line-height: 1.9em;
+        font-size: 14px;
+        line-height: 1.8em;
         letter-spacing: 0.06em;
-    }
-    
-    /* コンタクト */
-    .contact-container{
-        display: flex;
-        flex-direction: column;
-    }
-
-    .contact-title{
-        border-top: 1px solid black;
-        padding-top: 40px;
-        background-color: blue;
-    }
-
-    .contact-title p{
-        font-size: 12px;
-        letter-spacing: 0.4em;
-    }
-
-    .mailaddress{
-        margin: 64px 0;
-        font-size: 20px;
-        letter-spacing: 0.06em;
-        background-color: purple;
-    }
-
-    /* footer */
-    footer{
-        text-align: center;
-        margin-bottom:  16px;
-    }
-
-    small{
-        font-size: 10px;
-        letter-spacing: 0.06em;
-    }
+        margin-top: 24px;
+    } 
 
 }
