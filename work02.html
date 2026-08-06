@@ -1,53 +1,105 @@
 <!DOCTYPE html>
 <html lang="ja">
     <head>
-        <meta charset="UTF-8" />
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Flory | さくらいあやの のポートフォリオサイト</title>
         
-        <link rel="stylesheet" href="../css/style.css">
-        <link rel="stylesheet" href="../css/work-common.css">
-        <link rel="stylesheet" href="../css/work02.css">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/work-common.css">
+        <link rel="stylesheet" href="css/work02.css">
+        
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+        />
         
         <!-- フォント -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
         
-        <!-- 英文 -->
+        <!-- 英文:Inter -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
    
     </head>
     <body>
-        <!-- ガイドグリッド -->
-        <main class="main-container">
+        <div class="innner">
+        <header>
+            <!-- 左側: サイト名 -->
+            <h1>
+                <a href="#" class="site-title">
+                    さくらいあやの
+                </a>
+            </h1>
             
-            <!-- タイトル -->
-            <div class="page-title">
-                <h2>WORKS</h2>
-                <p>せいさくぶつ</p>
+            <!-- 真ん中: ナビ -->
+            <nav>
+                <ul>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="#">WORKS</a></li>
+                    <li><a href="#">CONTACT</a></li>
+                </ul>
+            </nav>
+            
+            <!-- 右側: 目ボタン -->
+            <div id="eye-container">
+                <div class="eyes-wrapper">
+                    <!-- 左目 -->
+                    <div class="eye">
+                        <svg class="white-eye" alt="左白目" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <defs><style>.cls-1{fill:none;stroke:#ffffff;stroke-miterlimit:10;}</style></defs>
+                            <g id="works"><circle class="cls-1" cx="12" cy="12" r="11.5"/></g>
+                        </svg>
+                        
+                        <svg class="black-eye" alt="左黒目" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 13">
+                            <g id="works"><circle cx="6.5" cy="6.5" r="6.5" fill="#ffffff"/></g>>
+                        </svg>
+                    </div>
+
+                    <!-- 右目 -->
+                    <div class="eye">
+                        <svg class="white-eye" alt="右白目" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <defs><style>.cls-1{fill:none;stroke:#ffffff;stroke-miterlimit:10;}</style></defs>
+                            <g id="works"><circle class="cls-1" cx="12" cy="12" r="11.5"/></g>
+                        </svg>
+                        
+                        <svg class="black-eye" alt="右黒目" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 13">
+                            <g id="works"><circle cx="6.5" cy="6.5" r="6.5" fill="#ffffff"/></g>
+                        </svg>
+                    </div>
+                </div>    
+                
+                <span class="hover-text">Preview</span>
             </div>
+            
+        </header>
+        
+
+        <main>
             
             <!-- 見出し -->
             <section class="summary-container">
-                <div class="main-image" alt="floryのモックアップ"></div>
-                <h3>Flory OFFICIAL SITE</h3>
-                <p class="summary-subtitle">タイマーアプリLPサイト(Personal work)</p>
-                <p class="summary-text">
-                    学習や作業量を可視化し、ユーザーの継続をサポートするポモドーロタイマーアプリ「Flory」の紹介サイト制作しました。
-                    「継続が成果を生むプロセス」を「植物が芽吹き、成長する姿」になぞらえ、
-                    全体を柔らかいグリーンと有機的なフォルムで構成しました。
-                    ユーザーが継続することへの達成感や安心感を得られるような世界観の構築を目指しデザインしました。
-                </p>
-                <button href="#">サイトをみる</button>
-            
+                <div class="content-box">
+                    <div class="main-image" alt="floryのモックアップ"></div>
+                    <h3>Flory OFFICIAL SITE</h3>
+                    <p class="summary-subtitle">タイマーアプリLPサイト(Personal work)</p>
+                    <p class="summary-text">
+                        学習や作業量を可視化し、ユーザーの継続をサポートするポモドーロタイマーアプリ「Flory」の紹介サイト制作しました。
+                        「継続が成果を生むプロセス」を「植物が芽吹き、成長する姿」になぞらえ、
+                        全体を柔らかいグリーンと有機的なフォルムで構成しました。
+                        ユーザーが継続することへの達成感や安心感を得られるような世界観の構築を目指しデザインしました。
+                    </p>
+                    <button href="#">Preview</button>
+                </div>
             </section>
             
             <!-- 詳細 -->
-                
+            <div class="detail">    
                 <!-- 01:ターゲット -->
-                <div class="detail">
+                <div class="target-container .content-box">
                     <div class="title-content">
                         <p class="detail-title">TARGET</p>
                         <p class="detail-subtitle">ターゲット</p>
@@ -61,7 +113,7 @@
                 </div>
             
                 <!-- 02:目的 -->
-                <div class="detail">
+                <div class="objective-container">
                     <div class="title-content">
                         <p class="detail-title">OBJECTIVE</p>
                         <p class="detail-subtitle">目的</p>
@@ -74,7 +126,7 @@
                 </div>
             
                 <!-- 03:デザイン -->
-                <div class="detail">
+                <div class="design-container">
                     <div class="title-content">
                         <p class="detail-title">DESIGN</p>
                         <p class="detail-subtitle">デザイン</p>
@@ -106,13 +158,12 @@
                 </div>
             
                 <!-- 04:コーディング -->
-                <div class="detail">
+                <div class="coding-container">
                     <div class="title-content">
                         <p class="detail-title">CODING</p>
                         <p class="detail-subtitle">コーディング</p>
                     </div>
                     
-                    <div class="coding-container">
                         <!-- 01 -->
                         <div class="coding-movie" alt="floryのFV"></div>
 
@@ -121,7 +172,9 @@
                                 <span class="plus plus-1">
                                     <span></span>
                                 </span>
-                                視線を誘導するフェードイン制御
+                                <span class="coding-heading">
+                                    視線を誘導するフェードイン制御
+                                </span>
                             </span>
                             <p>
                                 各コンテンツへの入り込みは、要素が現れる「順番」と「タイミング」を
@@ -139,7 +192,9 @@
                                     <span></span>
                                     <span></span>
                                 </span>
-                                動きで伝えるブランドコンセプト
+                                <span class="coding-heading">
+                                    動きで伝えるブランドコンセプト
+                                </span>
                             </span>
                             <p>
                                 ページ中盤に、サイトコンセプトの英文を流すアニメーションを実装しました。
@@ -159,7 +214,9 @@
                                     <span></span>
                                     <span></span>
                                 </span>
-                                FAQの開閉インタラクション
+                                <span class="coding-heading">
+                                    FAQの開閉インタラクション
+                                </span>
                             </span>
                             <p>
                                 FAQセクションでは、質問をクリックすると回答が
@@ -168,88 +225,132 @@
                                 ページ全体の操作感にリズムを生み出しています。
                             </p>
                         </div>
-                    </div>
+                    
                 </div>
             
                 <!-- 05:ツール -->
-                <div class="detail">
+                <div class="tool-container">
                     <div class="title-content">
                         <p class="detail-title">TOOLS</p>
                         <p class="detail-subtitle">ツール</p>
                     </div>
                     
                     <div class="tool-wrap">
-                        <span class="tool-plus tool-heading">Design</span>
+                        <span class="detail-list tool-heading">Design</span>
                         <p>Illstrator</p>
                     </div> 
                     
                     <div class="tool-wrap">
-                        <span class="tool-plus tool-heading">Coding</span>
+                        <span class="detail-list tool-heading">Implementation</span>
                         <p>Phonix code</p>
                     </div> 
                 </div>
             
                 <!-- 06:期間 -->
-                <div class="detail">
+                <div class="period-container">
                     <div class="title-content">
                         <p class="detail-title">PERIOD</p>
                         <p class="detail-subtitle">期間</p>
                     </div>
                     
-                    <p class="period-date">
-                        2026.02 - 03
-                    </p>
                     
-                    <div class="period-text-wrap">
-                        <p class="period-text">企画 / WF : 2日</p>
-                        <p class="period-text">デザイン : 2週間</p>
-                        <p class="period-text">コーディング : 1ヶ月</p>
+                    <div class="period-wrap">
+                        <p class="period-date">
+                            2026.02 - 03
+                        </p>
+
+                        <div class="period-text-wrap">
+                            <div class="top-wrap">
+                                <span></span>
+                                <p class="period-text">企画 / WF : 2日</p>
+                                <span></span>
+                                <p class="period-text">デザイン : 2週間</p>
+                            </div>
+                            <div class="bottom-wrap">
+                                <span></span>
+                                <p class="period-text">コーディング : 1ヶ月</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </div>    
             
             <!-- スクロール -->
             <section class="scroll-container">
-                
-                <div class="pc-preview">
-                    <div class="pc-scroll">
-                        <img src="#" alt="PCモックアップ">
-                    </div>
+            <div class="content-box">
+                <div class="pc-scroll">
+                    <img src="#" alt="PCモックアップ">
                 </div>
                 
                 <div class="scroll-indicator">
-                    <p class="scroll-text">スクロール</p>
-                    <span class="scroll-line"></span>
+                    <span class="scroll-line line-1"></span>
+                    <span class="scroll-line line-2"></span>
                 </div>
                 
                 <div class="phone-scroll">
                     <img src="#" alt="スマホモックアップ">
                 </div>
+            </div>    
             </section>
             
             <!-- その他の制作物 -->
             <section class="other-container">
-                <p class="other-title">そのほかのせいさくぶつ</p>
-                    <div class="other-item item-01" alt="作品画像(左上)"></div>
-                    <div class="other-item item-02" alt="作品画像(右上)"></div>
-                    <div class="other-item item-03" alt="作品画像(左下)"></div>
-                    <div class="other-item item-04" alt="作品画像(右下)"></div>
-            </section>
-            
-            <!-- コンタクト -->
-            <section class="contact-container">
-                <div class="contact-title">
-                    <h2>CONTACT</h2>
-                    <p>れんらくさき</p>
+                <div class="content-box">
+                
+                <div class="other-wrap-pc">
+                    <p class="other-title">Other works</p>
+
+                    <!-- PCレイアウト -->
+                    <div class="other-pc">
+                        <div class="other-item-pc item-01" alt="作品画像(左上)"></div>
+                        <div class="other-item-pc item-02" alt="作品画像(右上)"></div>
+                        <div class="other-item-pc item-03" alt="作品画像(左下)"></div>
+                        <div class="other-item-pc item-04" alt="作品画像(右下)"></div>
+                    </div>
+                </div>    
+                
+                <!-- スマホ・タブレットレイアウト -->
+                <div class="swiper other-swiper">
+                    <div class="swiper-wrapper">
+                        
+                        <div class="swiper-slide">
+                            <img src="../images/work-other-01.jpg" class="other-item-sp">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="../images/work-other-02.jpg" class="other-item-sp" alt="画像差し替える！！！！">
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="other-item-sp"></div>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="../images/work-other-04.jpg" class="other-item-sp">
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
                 </div>
-                <p class="mailaddress">
-                    <a href="mailto:sakurai.ayano315@gmail.com">sakurai.ayano315@gmail.com</a>
-                </p>
+                
+                <div class="footer">
+                    <div class="copyright-clock-wrap">
+                        <!-- リアルタイム時計 -->
+                        <div class="realtime-clock"></div>
+
+                        <!-- コピーライト -->
+                        <small>© 2026 AYANO SAKURAI</small>
+                    </div>
+
+                    <!-- コンタクト -->
+                    <address class="mailaddress">
+                        <span>Email</span>
+                        <a href="mailto:sakurai.ayano315@gmail.com">sakurai.ayano315@gmail.com</a>
+                    </address>
+                </div>                
+                
+                </div>
             </section>
             
         </main>
-        
-        <footer>
-            <small>© 2026 AYANO SAKURAI</small>
-        </footer>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <script src="../javascript/main.js"></script>
     </body>
 </html>

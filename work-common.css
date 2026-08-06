@@ -1,10 +1,105 @@
+/* header */
+#eye-container{
+    position: absolute;
+    top: 4px;
+    right: 32px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    
+    
+    cursor: pointer;
+    z-index: 100;
+    gap: 8px;
+}
+
+#eye-container .eye{
+    position: relative;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+}
+
+#eye-container .eyes-wrapper{
+    display: flex;
+}
+
+/* 白目 */
+#eye-container .white-eye {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* 黒目 */
+#eye-container .black-eye {
+    position: absolute;
+    top: 50%;
+    left: 30%;
+    transform: translate(-50%, -50%);
+    width: 50%; /* 白目に対する黒目の大きさ */
+    height: auto;
+    pointer-events: none;
+    transition: transform 0.3s ease;
+    mix-blend-mode: normal;
+}
+
+#eye-container:hover .black-eye {
+    transform: translate(calc(-50% + 5px), calc(-50% + 5px)); 
+}
+
+/* ホバー時テキスト */
+#eye-container .hover-text {
+    display: inline-block;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+/* ★「#eye-container」にマウスが乗ったとき */
+#eye-container:hover .hover-text {
+    opacity: 1;
+}
+
+.realtime-clock{
+    display: none;
+}
+
+.summary-container,
+.detail,
+.scroll-container,
+.other-container{
+    height: auto;
+    min-height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: visible;
+    position: relative;
+}
+
+/* 見出し */
 .summary-container{
-    display: contents;
+    padding: 120px 0;
+}
+
+.summary-container .content-box{
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: 16px;
 }
 
 .main-image{
-    grid-column: 3/15;
-    height: 600px;
+    grid-column: 2/16;
+    width: 100%;
+    height: 640px;
     background: pink;
 }
 
@@ -13,19 +108,24 @@ h3{
     font-size: 52px;
     text-align: center;
     margin-top: 80px;
-    font-family: "Kumbh Sans", sans-serif;
-    font-weight: 400;
-    background-color: blue;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    color: #293340;
+    
+    background-color: purple;
 }
 
 .summary-subtitle{
     grid-column: 4/14;
     font-size: 24px;
     text-align: center;
-    margin: 40px 0;
+    margin: 24px 0 64px 0;
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
-    background-color: yellow;
+    letter-spacing: 0.05em;
+    color: #969696;
+    background-color: blue;
 }
 
 .summary-text{
@@ -35,27 +135,47 @@ h3{
     text-align-last: left;
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
-    background-color: purple;
+    line-height: 1.9em;
+    letter-spacing: 0.08em;
+    
+    color: #293340;
+    background-color: yellow;
 }
 
 .summary-container button{
-    grid-column: 8/10;
+    grid-column: 7/11;
+    width: 178.5px;
     height: 40px;
     border: 1px solid #293340;
     border-radius: 20px;
     margin-top: 80px;
-    margin-bottom: 120px;
+    justify-self: center;
     
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
     font-size: 16px;
+    color: #293340;
     
     background-color: red;
 }
 
 /* 詳細(共通) */
 .detail{
-    display: contents;
+    padding: 120px 0;
+}
+
+.target-container,
+.objective-container,
+.design-container,
+.coding-container,
+.tool-container,
+.period-container{
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: 16px;
+    
+    position: relative;
+    width: 100%;
 }
 
 .title-content{
@@ -67,10 +187,11 @@ h3{
 }
 
 .detail-title{
-    font-family: "Kumbh Sans", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 500;
     font-size: 24px;
     letter-spacing: 0.18em;
+    color: #293340;
     text-align: left;
 }
 
@@ -91,45 +212,31 @@ h3{
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
     font-size: 16px;
-    line-height: 2em;
+    line-height: 1.9em;
+    letter-spacing: 0.08em;
+    color: #293340;
     
-    background-color: purple;
+    background-color: yellow;
 }
-
-.detail-list{
-    position: relative;
-    padding-left: 24px;
-}
-
-/* 01:ターゲット(+マーク) */
 
 .detail-list::before{
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    left: 0;/* 調節 */
-    top: 50%;
-    transform: translateY(-50%);
-    background: 
-        linear-gradient(#969696, #969696) center / 10px 1.5px no-repeat,
-        linear-gradient(#969696, #969696) center / 1.5px 10px no-repeat;
+    content: "+";
+    padding-right: 8px;
+    font-size: 20px;
+    color: #969696;
 }
 
 /* 03:デザイン */
 .color-chips{
     display: flex;
     gap: 16px;
-    margin: 64px 0 24px 0;
+    margin: 56px 0 24px 0;
 }
 
 /* 04:コーディング */
-.coding-container{
-    display: contents;
-}
-
 .coding-movie{
     grid-column: 6/10;
+    width: 100%;
     height: 184px;
     background-color: red;
 }
@@ -143,10 +250,11 @@ h3{
     gap: 24px;
 }
 
-.coding-text span{
+.coding-heading{
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 500;
     font-size: 20px;
+    color: #293340;
     letter-spacing: 0.08em;
     
     background-color: pink;
@@ -156,7 +264,9 @@ h3{
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
     font-size: 16px;
-    letter-spacing: 0.05em;
+    color: #293340;
+    line-height: 1.8em;
+    letter-spacing: 0.08em;
     text-align: justify;
     text-align-last: left;
     margin-bottom: 80px;
@@ -198,7 +308,6 @@ h3{
     flex-direction: column;
     grid-column: 6/15;
     gap: 16px;
-    padding-left: 16px;
     margin-bottom: 40px;
 }
 
@@ -212,45 +321,38 @@ h3{
 }
 
 .tool-heading{
-    font-family: "Kumbh Sans", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 500;
     font-size: 24px;
+    color: #293340;
     letter-spacing: 0.18em;
     
     background-color: purple;
 }
 
-
-/* +マーク (05) */
-.tool-plus::before{
-    content: "";
-    position: absolute;
-    
-    width: 10px;
-    height: 10px;
-    left: -16px;
-    top: 50%;
-    transform: translateY(-50%);
-    background:
-        linear-gradient(#969696,#969696) center / 10px 1.5px no-repeat,
-        linear-gradient(#969696,#969696) center / 1.5px 10px no-repeat;
-}
-
 .tool-wrap p{
-    font-family: "Kumbh Sans", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 400;
     font-size: 16px;
+    color: #293340;
     letter-spacing: 0.15em;
     
     background-color: pink;
 }
 
 /* 06:期間 */
-.period-date{
+.period-wrap{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     grid-column: 6/15;
-    font-family: "Kumbh Sans", sans-serif;
+}
+
+.period-date{
+    font-family: "Inter", sans-serif;
     font-weight: 500;
     font-size: 24px;
+    color: #293340;
     letter-spacing: 0.18em;
     
     background-color: pink;
@@ -261,46 +363,55 @@ h3{
     grid-column: 6/15;
     align-items:center;
     
-    margin-bottom: 200px;
+    background-color: orange;
+}
+
+.period-text-wrap span::before{
+    content: "+"; 
+    color: #969696;
+    font-size: 16px;
 }
 
 .period-text{
     position: relative;
     
+    padding: 0 16px;
+    
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
     font-size: 16px;
+    letter-spacing: 0.08em;
+    color: #293340;
     
     background-color: yellow;
 }
 
-.period-text + .period-text{
-    margin-left: 48px;
+.bottom-wrap .period-text{
+    padding-right: 0;
 }
 
-.period-text + .period-text::before{
-    content: "";
-    position: absolute;
-    left: calc(-24px - 8px);
-    top: 50%;
-    transform: translateY(-50%);
-
-    width: 10px;
-    height: 10px;
-    background:
-        linear-gradient(#969696,#969696) center / 10px 1.5px no-repeat,
-        linear-gradient(#969696,#969696) center / 1.5px 10px no-repeat;
-}
-
-/* スクロール */
-.scroll-container{
+.top-wrap, .bottom-wrap{
     display: contents;
 }
 
-.pc-preview{
+/* スクロール */
+.scroll-container .content-box{
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: 16px;
+
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    width: 100%;
+}
+
+.pc-scroll{
     grid-column: 3/11;
     height: 400px;
-    width: 600px;
+    width: 100%;
     justify-self: start;
     
     background-color: red;
@@ -309,7 +420,7 @@ h3{
 .phone-scroll{
     grid-column: 12/15;
     height: 400px;
-    width: 200px;
+    width: 100%;
     justify-self: end;
     
     background-color: red;
@@ -325,36 +436,31 @@ h3{
     gap: 16px;
 }
 
-.scroll-text{
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-    
-    font-family: "Noto Sans JP", sans-serif;
-    font-weight: 400;
-    font-size: 16px;
-    letter-spacing: .2em;
-}
-
 .scroll-line{
     position: relative;
-    
     width: 1px;
-    height: 180px;
-    
-    background: black;
+    background: #969696;
+}
+
+.line-1{
+    height: 340px;
+}
+
+
+.line-2{
+    display: none;
 }
 
 .scroll-line::before{
     content: "";
     position: absolute;
-    left: 50%;
     transform: translateX(-50%);
-    
+    left: 50%;
     width: 8px;
     height: 8px;
     
     border-radius: 50%;
-    background: black;
+    background: #293340;
     
     animation: scrollMove 2.5s infinite;
 }
@@ -375,37 +481,58 @@ h3{
     }
     
     100%{
-        top: 170px;
+        top: 320px;
         opacity: 0;
     }
 }
 
 /* その他の制作物 */
 .other-container{
+    height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+    position: relative;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.other-container .content-box{
     display: contents;
 }
 
+.other-wrap-pc{
+    width: 100%;
+    margin: auto 0;
+}
+
 .other-title{
-    grid-column: 3/15;
     text-align: center;
-    font-family: "Noto Sans JP", sans-serif;
-    font-weight: 400;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
     font-size: 24px;
-    letter-spacing: .2em;
-    margin-top: 200px;
+    color: #293340;
+    letter-spacing: .1em;
     margin-bottom: 80px;
+}
+
+.other-pc{
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: 16px;
     
-    border-top: 1px solid #969696;
-    padding-top: 80px;
+    align-content: space-between;
+    box-sizing: border-box;
 }
 
-.other-contents{
-    grid-column: 3/15;
-}
-
-.other-item{
+.other-item-pc{
     height: 210px;
-    width: 410px;
+    width: 100%;
+    max-width: 410px;
+    
     justify-self: center;
     
     background-color: blue;
@@ -413,23 +540,19 @@ h3{
 
 .item-01{
     grid-column: 3/9;
-    grid-row: 19;
 }
 
 .item-02{
     grid-column: 9/15;
-    grid-row: 19;
     
 }
 
 .item-03{
     grid-column: 3/9;
-    grid-row: 20;
 }
 
 .item-04{
     grid-column: 9/15;
-    grid-row: 20;
 }
 
 .item-01,.item-02{
@@ -437,5 +560,858 @@ h3{
 }
 
 .item-03,.item-04{
+    margin-bottom: 0;
+}
+
+.other-swiper{
+    display: none;
+}
+
+.swiper-wrapper{
+    display: none;
+}
+    
+.swiper-slide{
+    display: none;
+}
+
+.other-item-sp{
+    display: none;
+}
+    
+.swiper-pagination{
+    display: none;
+}
+
+
+/* =========================
+   Tablet
+========================= */
+@media screen and (max-width: 1024px){
+    
+    /*見出し*/
+    .summary-container{
+        padding: 0;
+    }
+
+    .summary-container .content-box{
+        display: grid;
+        width: calc(100% - 64px);
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 24px;
+        margin: 0 auto;
+    
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
+    }
+
+    .main-image{
+        grid-column: 1/5;
+        height: 440px;
+    }
+
+    h3{
+        grid-column: 1/5;
+        font-size: 40px;
+        margin-top: 40px;
+    }
+
+    .summary-subtitle{
+        grid-column: 1/5;
+        font-size: 22px;
+        text-align: center;
+        margin: 24px 0;
+    }
+
+    .summary-text{
+        grid-column: 1/5;
+        font-size: 15px;
+        width: 100%;
+        max-width: 600px;
+        justify-self: center;
+    }
+
+    .summary-container button{
+        grid-column: 2/4;
+        width: 170px;
+        height: 40px;
+        justify-self: center;
+        margin-top: 80px;
+        font-size: 15px;
+    }
+
+    /* 詳細(共通) */
+    .detail{
+        padding: 120px 0;
+    }
+
+    .target-container,
+    .objective-container,
+    .design-container,
+    .coding-container,
+    .tool-container,
+    .period-container{
+        display: grid;
+        width: calc(100% - 64px);
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 24px;
+        margin: 0 auto;
+
+        position: relative;
+    }
+    
+    .title-content{
+        grid-column: 1/2;
+    }
+
+    .detail-title{
+        font-size: 22px;
+        letter-spacing: 0.18em;
+    }
+
+    .detail-subtitle{
+        font-size: 15px;
+    }
+
+    .detail-text{
+        grid-column: 2/5;
+        width: 100%;
+        max-width: 462px;
+        justify-self: end;
+        margin-bottom: 120px;
+        font-size: 15px;
+        line-height: 2em;
+    }
+    
+    /* 03:デザイン */
+    .color-chips{
+    gap: 16px;
+    margin: 64px 0 24px 0;
+}
+    
+    /* 04:コーディング */
+    .coding-movie{
+        grid-column: 2/5;
+        justify-self: end;
+        width: 100%;
+        max-width: 462px;
+        margin-bottom: 32px;
+        height: 176px;
+        background:none;
+    }
+    
+    /*　画像入れる時消す！！！　*/
+    .coding-movie::before{
+        content:"";
+        display:block;
+        width:325px;
+        height:176px;
+        background:red;
+    }
+
+    .coding-text{
+        grid-column: 2/5;
+        justify-self: end;
+        padding-right: 137px;
+        gap: 24px;
+        width: 100%;
+        max-width: 462px;
+    }
+
+    .coding-text span{
+        font-size: 18px;
+        letter-spacing: 0.08em;
+    }
+
+    .coding-text p{
+        font-size: 15px;
+        letter-spacing: 0.05em;
+        margin-bottom: 80px;
+    }
+
+    .coding-text:last-of-type p{
+        margin-bottom: 120px;
+    }
+
+    /* コーディング(+マーク) */
+    .sign{
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        }
+
+    .plus{
+        position: absolute;
+        left: 0;
+        top: -70%;
+        display: flex;
+        gap: 8px;
+    }
+
+    .plus span{
+        width: 10px;
+        height: 10px;
+
+        background:
+            linear-gradient(#969696,#969696) center / 10px 1.5px no-repeat,
+            linear-gradient(#969696,#969696) center / 1.5px 10px no-repeat;
+    }
+    
+    /* 05:ツール */
+    .tool-wrap{
+        grid-column: 2/5;
+        width:100%;
+        max-width:462px;
+        justify-self:end;
+        gap: 16px;
+        padding-left: 0;
+        margin-bottom: 40px;
+    }
+
+    .tool-wrap:last-of-type{
+        margin-bottom: 80px;
+    }
+
+    .tool-heading{
+        font-size: 22px;
+        letter-spacing: 0.18em;
+    }
+    
+    .tool-wrap p{
+    font-size: 15px;
+    letter-spacing: 0.15em;
+    }
+    
+    /* 06:期間 */
+    .period-wrap{
+        grid-column: 2/5;
+        width: 100%;
+        max-width: 462px;
+        justify-self: end;
+    }
+    
+    .period-date{
+        font-weight: 500;
+        font-size: 22px;
+        color: #293340;
+        letter-spacing: 0.18em;
+        background-color: pink;
+    }
+
+    .period-text-wrap{
+        display: flex;
+        flex-direction: column;
+        align-items:flex-start;
+        background-color: orange;
+    }
+
+    .period-text-wrap span::before{
+        content: "+"; 
+        color: #969696;
+        font-size: 15px;
+    }
+
+    .period-text{
+        position: relative;
+
+        padding: 0 16px;
+
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 400;
+        font-size: 15px;
+        color: #293340;
+
+        background-color: yellow;
+    }
+    
+    .top-wrap{
+        display: flex;
+        align-items: flex-start;
+    }
+    
+    .bottom-wrap{
+        display: flex;
+        align-items: center;
+        margin-top: 16px;
+    }
+    
+    /* スクロール */
+    .scroll-container{
+        position: relative;
+        padding: 120px 0;
+    }
+    
+    .scroll-container .content-box{
+        display: grid;
+        width: calc(100% - 64px);
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 24px;
+        margin: 0 auto;
+    
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        transform: none;
+    }
+    
+    .pc-scroll{
+        grid-column: 1/5;
+        height: 360px;
+        width: 100%;
+        max-width: 680px;
+        justify-self: start;
+        margin-bottom: 40px;
+    }
+
+    .phone-scroll{
+        grid-column: 1/5;
+        height: 600px;
+        width: 100%;
+        max-width: 368px;
+        justify-self: start;
+    }
+
+    /* ラインアニメーション */
+    .scroll-indicator{
+        position: relative;
+        grid-column: 4/5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .scroll-text{
+        display: none;
+    }
+
+    .scroll-line{
+        position: absolute;
+        width: 1px;
+        bottom: 60px;
+    }
+    
+    .line-1{
+        height: 320px;
+        right: 0;
+    }
+    
+    
+    .line-2{
+        display: block;
+        top: 40px;
+        right: 200%;
+        height: 520px;
+    }
+
+    .scroll-line::before{
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+
+        width: 8px;
+        height: 8px;
+
+        border-radius: 50%;
+        animation: none;
+    }
+    
+    /* その他の制作物 */
+    .other-container{
+        display: flex;
+        flex-direction: column;
+        grid-column: 1/5;
+    }
+    
+    .other-title{
+        text-align: center;
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 400;
+        font-size: 22px;
+    }
+    
+    .other-wrap-pc{
+        display: none;
+    }
+    
+    .other-wrap-mobile{
+        margin: auto;
+        width: 100%;
+        
+    }
+    
+    .other-swiper{
+        position: relative;
+        height: 280px;
+        width: 100%;
+        max-width: 432px;
+        margin-bottom: 120px;
+        background-color: yellow;
+    }
+    
+    .swiper-slide{
+        display: flex;
+        justify-content: center;
+    }
+    
+    .other-item-sp{
+        display: block;
+        height: 240px;
+        width: 100%;
+        max-width: 432px;
+        
+        background-color: pink;
+        outline: blue;
+    }
+    
+    .swiper-pagination{
+        display: block;
+    }
+    
+    .other-swiper .swiper-pagination {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        font-family: "Kumbh Sans", sans-serif;
+        font-size: 20px;
+        color: #293340;
+    }
+
+    .slash{
+    margin: 0 16px;
+    }
+    
+    .item-01,
+    .item-02,
+    .item-03,
+    .item-04{
+        display: none;
+    }
+    
+    .other-pc{
+        display: none;
+    }
+    
+}
+
+/* =========================
+   Smartphone
+========================= */
+@media screen and (max-width: 540px){
+    
+    .summary-container{
+    display: flex;
+    flex-direction: column;
+}
+
+    .main-image{
+        height: 180px;
+        width: 100%;
+        max-width: 320px;
+    }
+    
+    h3{
+        font-size: 20px;
+        text-align: center;
+        margin-top: 24px;
+        font-family: "Kumbh Sans", sans-serif;
+        font-weight: 400;
+        color: #293340;
+        letter-spacing: 0.1em;
+    }
+
+    .summary-subtitle{
+        font-size: 14px;
+        text-align: center;
+        margin: 16px 0;
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 400;
+        color: #293340;
+    }
+
+    .summary-text{
+        font-size: 14px;
+        text-align: justify;
+        text-align-last: left;
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 400;
+        color: #293340;
+        letter-spacing: 0.06em;
+        line-height: 1.6;
+    }
+
+    .summary-container button{
+        height: 40px;
+        width: 172px;
+        border: 1px solid #293340;
+        border-radius: 20px;
+        margin: 40px auto 80px;
+
+        font-size: 16px;
+    }
+    
+    /* 詳細(共通) */
+    .detail{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .title-content{
+        margin: 0 auto;
+    }
+
+    .detail-title{
+        font-size: 20px;
+        letter-spacing: 0.2em;
+        text-align: center;
+    }
+
+    .detail-subtitle{
+        font-size: 14px;
+        margin-bottom: 40px;
+    }
+
+    .detail-text{
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 80px;
+
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        letter-spacing: 0.06em;
+        line-height: 1.6;
+        gap: 8px;
+
+        background-color: yellow;
+    }
+    
+    /* 01:ターゲット(+マーク) */
+
+    .detail-list::before{
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        left: 0;/* 調節 */
+        top: 50%;
+        transform: translateY(-50%);
+        background: 
+            linear-gradient(#969696, #969696) center / 8px 1.5px no-repeat,
+            linear-gradient(#969696, #969696) center / 1.5px 8px no-repeat;
+    }
+    
+    /* 03:デザイン */
+    .color-chips{
+        margin: 56px auto 16px ;
+    }
+    
+    /* 04:コーディング */
+    .coding-container{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .coding-movie{
+        width: 280px;
+        height: 180px;
+    }
+    
+    /*　画像入れる時消す！！！　*/
+    .coding-movie::before{
+        content:"";
+        display:block;
+        width:280px;
+        height:180px;
+        background:red;
+    }
+
+    .coding-text{
+        justify-self: center;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding-right: 0;
+    }
+
+    .coding-heading{
+        font-size: 20px;
+        margin: 0 auto;
+        letter-spacing: 0.08em;
+    }
+
+    .coding-text p{
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        color: #293340;
+        letter-spacing: 0.06em;
+        line-height: 1.6;
+        text-align: justify;
+        text-align-last: left;
+        margin-bottom: 56px;
+    }
+
+    .coding-text:last-of-type p{
+        margin-bottom: 80px;
+    }
+
+    /* コーディング(+マーク) */
+    .sign{
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .plus{
+        position: absolute;
+        left: 50%;
+        top: -70%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+    }
+    
+    
+    /* 05:ツール */
+    .tool-wrap{
+        width:100%;
+        max-width:390px;
+        justify-self: center;
+        gap: 16px;
+        padding-left: 0;
+        margin-bottom: 40px;
+        text-align: center; 
+    }
+
+    .tool-wrap:last-of-type{
+        margin-bottom: 80px;
+    }
+
+    .tool-heading{
+        font-size: 20px;
+        letter-spacing: 0.16em;
+    }
+    
+    .tool-wrap p{
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    }
+    
+    .tool-plus{
+    position: relative;
+    padding-left: 0;
+    }
+
+    /* +マーク (05) */
+    .tool-plus::before{
+        content: "";
+        position: absolute;
+
+        width: 10px;
+        height: 10px;
+        left: 20%;
+        top: 50%;
+        transform: translateY(-50%);
+        background:
+            linear-gradient(#969696,#969696) center / 10px 1.5px no-repeat,
+            linear-gradient(#969696,#969696) center / 1.5px 10px no-repeat;
+    }
+
+    /* 06:期間 */
+    .period-date{
+        display: block;
+        font-family: "Kumbh Sans", sans-serif;
+        font-weight: 500;
+        font-size: 20px;
+        color: #293340;
+        letter-spacing: 0.18em;
+        text-align: center;
+
+        background-color: pink;
+    }
+
+    .period-text-wrap{
+        display: flex;
+        flex-direction: column;
+        margin: 0 auto;
+
+        padding-bottom: 200px;
+        background-color: orange;
+    }
+
+    .period-text-wrap span::before{
+        content: "+"; 
+        color: #969696;
+        font-size: 15px;
+    }
+
+    .period-text{
+        position: relative;
+
+        padding: 0 16px;
+
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 400;
+        font-size: 15px;
+        color: #293340;
+
+        background-color: yellow;
+    }
+    
+    .top-wrap{
+        display: flex;
+        align-items: flex-start;
+    }
+    
+    .bottom-wrap{
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        margin-top: 16px;
+    }
+
+    /* スクロール */
+    .scroll-container{
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin: 0 auto;
+    }
+
+    .pc-scroll{
+        height: 192px;
+        width: 280px;
+        margin-bottom: 0;
+    }
+
+    .phone-scroll{
+        height: 344px;
+        width: 240px;
+    }
+
+    /* ラインアニメーション */
+    .scroll-indicator{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+    }
+
+    .scroll-line{
+        width: 1px;
+        background: #969696;
+    }
+
+    .line-1{
+        height: 152px;
+        top: -200px;
+        right: -16px;
+    }
+    
+    .line-2{
+        top: 50px;
+        right: 24px;
+        height: 304px;
+    }
+
+    .scroll-line::before{
+        content: "";
+        position: absolute;
+        transform: translateX(-50%);
+        left: 50%;
+        width: 8px;
+        height: 8px;
+
+        border-radius: 50%;
+        background: #293340;
+
+        animation: none;
+    }
+    
+    /* その他の制作物 */
+    
+    .other-container{
+        display: flex;
+        flex-direction: column;
+        grid-column: 1/5;
+    }
+    
+    .other-title{
+    text-align: center;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: #293340;
+    letter-spacing: .2em;
+    margin-top: 120px;
     margin-bottom: 120px;
+    
+    border-top: 1px solid #969696;
+    padding-top: 40px;
+}
+    
+    .other-swiper{
+        position: relative;
+        height: 202px;
+        width: 100%;
+        max-width: 320px;
+        margin-bottom: 120px;
+        background-color: yellow;
+    }
+    
+    .swiper-slide{
+        display: flex;
+        justify-content: center;
+    }
+    
+    .other-item-sp{
+        display: block;
+        height: 170px;
+        width: 100%;
+        max-width: 320px;
+        
+        background-color: pink;
+    }
+    
+    .swiper-pagination{
+        display: block;
+    }
+    
+       .other-swiper .swiper-pagination {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        font-family: "Kumbh Sans", sans-serif;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        color: #293340;
+    }
+    
+    .slash{
+    margin: 0 8px;
+    }
+
+    .item-01,
+    .item-02,
+    .item-03,
+    .item-04{
+        display: none;
+}
+    
 }

@@ -1,186 +1,158 @@
+html{
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    
+    /*
+    outline:1px solid orange;*/
 }
 
-/* --- 開発用ガイド --- */
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+body{
+    overflow-x: visible !important;
+    background-color: #f7f9fa;
+    width: 100%;
+    margin: 0;
+}
+
+h1 {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: normal;
+}
+
+main{
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+}
 
 /* =========================
    PC
 ========================= */
+.inner{
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
 
 /* ヘッダー */
 header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     position: fixed;
-    top: 0;
-    left: 0;
+    top: 8px;
+    padding: 0 24px;
     width: 100%;
-    height: 100vh;
-    pointer-events: none;
     z-index: 100;
+    
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 400;
-}
-
-header *{
-    pointer-events: auto;
-}
-
-/* 左側:サイト名 */
-.header-left{
-    position: absolute;
-    top: 40px;
-    left: 24px;
+    
+    mix-blend-mode: difference;
 }
 
 .site-title{
-    writing-mode: vertical-rl;
-    text-decoration: none;
-    color: #293340;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    font-family: "Noto Sans JP", sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.15em;
-    gap: 24px;
-}
-
-.star-icon{
-    width: 32px;
-}
-
-/* 右下:上へ戻る */
-.header-bottom-right{
-    position: absolute;
-    bottom: 40px;
-    right: 24px;
-    z-index: 100;
-    
-    margin-top: 60px;
-}
-
-.to-top-btn{
-    writing-mode: vertical-rl;
-    text-decoration: none;
-    color: #293340;
-    border: 1px solid #293340;
-    border-radius: 50px;
-    padding: 24px 8px;
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    position: relative;
-    background-color: #fff;
-    transition: all 0.3s ease; 
-}
-
-.header-text{
-    color: #293340;
     font-size: 16px;
     font-family: "Noto Sans JP", sans-serif;
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: 0.15em;
 }
 
-
-/* 上向き矢印 */
-.to-top-btn::before{
-    content: "";
-    display: block;
+nav{
     position: absolute;
-    
-    /* 枠の上に配置 */
-    top: -50px;
-    left: 50%;
-    transform: translateX(50%);
-    
-    /* 矢印線 */
-    width: 1px;/* 太さ */
-    height: 40px;/* 長さ */
-    background-color: currentColor;
-}
-
-.to-top-btn::after{
-    content: "";
-    display: block;
-    position: absolute;
-    top: -55px;/* 軸の先端 */
     left: 50%;
     transform: translateX(-50%);
+}
+
+li{
+    display: inline-flex;
+    margin-right: 24px;
+}
+
+li:last-child{
+    margin-right: 0;
+}
+
+li a{
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.05em;
     
-    /* 三角形 */
-    border-top: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-bottom: 10px solid currentColor;/* 下向き三角 */
+    transition: color 0.25s ease;
 }
 
-/* ホバー時の設定 */
-.to-top-btn:hover::before,
-.to-top-btn:hover::after{
-    transform: translateX(-50%) translateY(-8px);
-    transition: transform 0.4s ease;
+li a:hover{
+    color: #293340;
 }
 
-.main-container{
-    width: 1280px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(16, 1fr);
-    column-gap: 16px;
+.realtime-clock{
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
 }
 
-.page-title{
-    grid-column: 1/-1;
-    text-align: center;
-    margin-top: 120px;
+
+header a, 
+header div,
+.site-title,
+li a,
+.realtime-clock {
+    color: #ffffff;
 }
 
+
+
+/*中身*/
 h2{
     letter-spacing: 0.2em;
-    font-family: "Kumbh Sans", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 400;
-    font-size: 72px;
+    font-size: 52px;
 }
 
-.page-title p{
-    letter-spacing: 0.4em;
-    font-size: 24px;
-    font-family: "Noto Sans JP", sans-serif;
-    font-weight: 400;
-    margin-bottom: 200px;
+/* footer */
+.footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 16px 16px;
+    
+    grid-column: 1 / -1;
+    margin-top: auto;
 }
 
 /* コンタクト */
-.contact-container{
-    display: contents;
-}
-
-.contact-title{
-    border-top: 1px solid #969696;
-    padding-top: 80px;
-    grid-column: 3/15;
-}
-
-.contact-title p{
-    font-size: 24px;
-    font-family: "Noto Sans JP", sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.4em;
-    color: #293340;
+address{
+    font-style: normal;    
 }
 
 .mailaddress{
-    margin-top: 80px;
-    margin-bottom: 120px;
-    font-size: 56px;
-    grid-column: 4/14;
-    font-family: "Kumbh Sans", sans-serif;
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
     font-weight: 400;
     letter-spacing: 0.035em;
+}
+
+.mailaddress span{
+    padding-right: 16px;
+    color: #969696;
 }
 
 .mailaddress a{
@@ -190,75 +162,278 @@ h2{
 }
 
 .mailaddress a:hover{
-    color: #adadad;
+    color: #969696;
 }
 
-/* footer */
-footer{
-    grid-column: 4/14;
-    display: flex;
-    justify-content: center;
-    width: 100%;
+.footer small{
+    line-height: 1; /* 文字の上下の余分な隙間をなくす */
+    display: inline-block;
 }
 
 small{
-    display: inline-block;
+    display: inline;
     font-size: 12px;
-    margin-bottom:  16px;
-    font-family: "Kumbh Sans", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 400;
     letter-spacing: 0.1em;
-    color: #adadad;   
+    color: #adadad;
+    align-self: flex-end;
 }
 
+.footer .mailaddress {
+    margin: 0;
+}
+
+.footer .realtime-clock{
+    display: none;
+}
 
 /* =========================
    Tablet
 ========================= */
-
-@media screen and (max-width: 900px){
-    
-    .main-container{
-        width: calc(100% - 64px);
+@media screen and (max-width: 1024px){
+    .inner{
+        width: 100%;
         max-width: 768px;
-        grid-template-columns: repeat(4, 1fr);
-        column-gap: 24px;
+        margin: 0 auto;
+        padding: 0;
     }
     
-    .page-title{
-        grid-column: 1/5;
-        text-align: center;
-        margin-top: 120px;
-}
-    
-    .page-title p{
-        font-size: 18px;
-        margin-bottom: 120px;
+    /*header*/
+    header{
+        display: flex;
+        position: fixed;
+        top: 16px;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 768px;
+        justify-content: space-between;
+        padding: 0 16px;
+        z-index: 100;
+
+        mix-blend-mode: difference;
     }
+
+    .site-title{
+        font-size: 12px;
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+    }
+
+    nav{
+        margin: 0;
+    }
+
+    li{
+        display: inline-flex;
+        margin-right: 12px;
+
+        font-size: 12px;
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+    }
+    
+    header .realtime-clock{
+        display: none;
+    }
+    
+    /* footer */
+    .footer{
+        display: flex;
+        width: 100%;
+        max-width: 768px;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 auto;
+        padding: 8px 16px;
+        box-sizing: border-box;
+        
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        
+        grid-column: unset; /* グリッドの制限を解除して画面幅いっぱいに使う */
+    }
+    
+    .footer .realtime-clock{
+        display: block !important;
+        color: #293340;
+        font-size: 15px;
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.035em;
+        
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* コンタクト */  
+    .mailaddress{
+        font-size: 15px;
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.035em;
+        align-self: flex-end;
+    }
+
+    .mailaddress span{
+        padding-right: 15px;
+        color: #adadad;
+    }
+
+    .mailaddress a{
+        color: #293340;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .mailaddress a:hover{
+        color: #adadad;
+    }
+
+    small{
+        display: inline;
+        font-size: 12px;
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        color: #adadad;
+    }
+
+    .footer .mailaddress {
+        margin: 0;
+    }
+
 }
 
 /* =========================
    Smartphone
 ========================= */
 
-@media screen and (max-width: 390px){
+@media screen and (max-width: 540px){
+    .inner{
+        width: 100%;
+        max-width: 390px;
+        margin: 0 auto;
+        padding: 0;
+    }
+    
+    /*header*/
+    header{
+        display: flex;
+        position: fixed;
+        top: 16px;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: calc(100% - 24px);
+        max-width: 390px;
+        justify-content: space-between;
+        padding: 0;
+        z-index: 100;
 
+        mix-blend-mode: difference;
+    }
+
+    .site-title{
+        font-size: 12px;
+        font-family: "Noto Sans JP", sans-serif;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+    }
+
+    nav{
+        margin: 0;
+    }
+
+    li{
+        display: inline-flex;
+        margin-right: 8px;
+
+        font-size: 12px;
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+    }
     
     .main-container{
-        max-width: 320px;
         display: flex;
         flex-direction: column;
     }
     
-    .page-title{
-        grid-column: 1/2;
-        text-align: center;
-        margin-top: 80px;
-}
-
+/* footer */
+    .footer{
+        display: flex;
+        width: calc(100% - 24px);
+        max-width: 390px;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 auto;
+        padding: 16px 0;
+        text-wrap: nowrap;
+    }
     
-    .page-title p{
-        font-size: 12px;
-        margin-bottom: 80px;
+    .footer .realtime-clock{
+        font-size: 10px;
+        color: #293340;
+        letter-spacing: 0.025em;
+    }
+    
+    .copyright-clock-wrap{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    }
+
+    /* コンタクト */
+    address{
+        display: flex;
+        flex-direction: column; 
+        gap: 4px;
+    }
+    
+    .mailaddress{
+        font-size: 10px;
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.025em;
+        align-self: flex-end;
+    }
+
+    .mailaddress span{
+        padding-right: 0;
+        color: #adadad;
+    }
+
+    .mailaddress a{
+        color: #293340;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .mailaddress a:hover{
+        color: #adadad;
+    }
+
+    small{
+        display: inline;
+        font-size: 10px;
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.025em;
+        color: #adadad;
+        width: 100%;
+        margin: 0;
+        text-align: left;
+    }
+
+    .footer .mailaddress {
+        margin: 0;
     }
 }
